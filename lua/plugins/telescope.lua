@@ -138,9 +138,25 @@ return { -- Fuzzy Finder (files, lsp, etc)
       })
     end, { desc = '[/] Fuzzily search in current buffer' })
 
-    -- Configuring find_files to also search for hidden files
+    -- Configuring find_files to also search for hidden files, including gitignored .env* files
     vim.keymap.set('n', '<leader>sf', function()
-      builtin.find_files { hidden = true }
+      builtin.find_files {
+        hidden = true,
+        find_command = {
+          'rg',
+          '--files',
+          '--color=never',
+          '--hidden',
+          '--glob',
+          '!**/.git/**',
+          -- Same ignore handling as live_grep_args above so .env* files are re-included
+          '--no-ignore-vcs',
+          '--ignore-file',
+          '.gitignore',
+          '--ignore-file',
+          vim.fn.stdpath 'config' .. '/rgignore',
+        },
+      }
     end, { desc = '[S]earch [F]iles' })
 
     -- It's also possible to pass additional configuration options.

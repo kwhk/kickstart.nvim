@@ -38,19 +38,27 @@ return {
         -- Jump to the definition of the word under your cursor.
         --  This is where a variable was first declared, or where a function is defined, etc.
         --  To jump back, press <C-t>.
-        map('gd', require('telescope.builtin').lsp_definitions, '[g]oto [d]efinition')
+        map('gd', function()
+          require('telescope.builtin').lsp_definitions { file_ignore_patterns = {} }
+        end, '[g]oto [d]efinition')
 
         -- Find references for the word under your cursor.
-        map('gr', require('telescope.builtin').lsp_references, '[g]oto [r]eferences')
+        map('gr', function()
+          require('telescope.builtin').lsp_references { file_ignore_patterns = {} }
+        end, '[g]oto [r]eferences')
 
         -- Jump to the implementation of the word under your cursor.
         --  Useful when your language has ways of declaring types without an actual implementation.
-        map('gI', require('telescope.builtin').lsp_implementations, '[g]oto [I]mplementation')
+        map('gI', function()
+          require('telescope.builtin').lsp_implementations { file_ignore_patterns = {} }
+        end, '[g]oto [I]mplementation')
 
         -- Jump to the type of the word under your cursor.
         --  Useful when you're not sure what type a variable is and you want to see
         --  the definition of its *type*, not where it was *defined*.
-        map('<leader>D', require('telescope.builtin').lsp_type_definitions, 'Type [D]efinition')
+        map('<leader>D', function()
+          require('telescope.builtin').lsp_type_definitions { file_ignore_patterns = {} }
+        end, 'Type [D]efinition')
 
         -- Fuzzy find all the symbols in your current document.
         --  Symbols are things like variables, functions, types, etc.

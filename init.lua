@@ -146,10 +146,10 @@ vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' }
 
 -- Keybinds to make split navigation easier.
 --  See `:help wincmd` for a list of all window commands
-vim.keymap.set('n', '<C-left>', '<C-w><left>', { desc = 'Move focus to the left window' })
-vim.keymap.set('n', '<C-right>', '<C-w><right>', { desc = 'Move focus to the right window' })
-vim.keymap.set('n', '<C-down>', '<C-w><down>', { desc = 'Move focus to the lower window' })
-vim.keymap.set('n', '<C-up>', '<C-w><up>', { desc = 'Move focus to the upper window' })
+vim.keymap.set({ 'n', 'x' }, '<C-left>', '<C-w><left>', { desc = 'Move focus to the left window' })
+vim.keymap.set({ 'n', 'x' }, '<C-right>', '<C-w><right>', { desc = 'Move focus to the right window' })
+vim.keymap.set({ 'n', 'x' }, '<C-down>', '<C-w><down>', { desc = 'Move focus to the lower window' })
+vim.keymap.set({ 'n', 'x' }, '<C-up>', '<C-w><up>', { desc = 'Move focus to the upper window' })
 
 -- Same navigation straight from terminal mode, no need to <Esc> first
 vim.keymap.set('t', '<C-left>', '<C-\\><C-n><C-w><left>', { desc = 'Move focus to the left window' })
